@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>skyxx</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --surface: #111113;
+      --surface-2: #17171a;
+      --surface-hover: #1d1d21;
+      --border: #232327;
+      --border-strong: #323238;
+      --text: #f4f4f5;
+      --muted: #8f8f99;
+      --dim: #5e5e68;
+      --white: #ffffff;
+      --white-hover: #e4e4e7;
+      --like: #f43f5e;
+      --like-soft: rgba(244, 63, 94, 0.12);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --radius: 12px;
+      --radius-sm: 9px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 10, 11, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      user-select: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      border-color: var(--white);
+      color: #0a0a0b;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--white-hover);
+      border-color: var(--white-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.28);
+      color: #fca5a5;
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: transparent;
+    }
+
+    .btn-sm {
+      min-height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .badge-admin {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #232329;
+      color: #e4e4e7;
+      border: 1px solid var(--border-strong);
+      letter-spacing: 0.04em;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    /* Container */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 16px 80px;
+    }
+
+    /* Intro */
+    .intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .intro-title {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .intro-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .intro-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .count-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+
+    .tab-btn.active {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 220px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: #52525b;
+    }
+
+    .search-input {
+      max-width: 240px;
+    }
+
+    .sort-select {
+      width: auto;
+      min-width: 140px;
+    }
+
+    /* Feed */
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 64px 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .empty-state h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Post Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .type-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .type-tag.project {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .price-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: #c8c8d0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 14px;
+    }
+
+    .card-desc.clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Swipe Gallery */
+    .gallery-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 9px;
+    }
+
+    .gallery-track::-webkit-scrollbar { display: none; }
+
+    .gallery-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #080809;
+      cursor: zoom-in;
+      max-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-track.multi .gallery-slide {
+      flex: 0 0 82%;
+      aspect-ratio: 16 / 10;
+    }
+
+    .gallery-slide img {
+      width: 100%;
+      height: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-counter {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(10, 10, 11, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f4f4f5;
+      pointer-events: none;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .act-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .act-btn.liked {
+      color: var(--like);
+      background: var(--like-soft);
+      border-color: rgba(244, 63, 94, 0.32);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    }
+
+    .modal.modal-lg {
+      max-width: 720px;
+    }
+
+    .modal-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-back-btn {
+      display: none;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .icon-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    /* Post Detail Modal (Social style) */
+    .post-detail-box {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comments-heading {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comment-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comment-card {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .comment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .comment-author {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .comment-time {
+      font-size: 11px;
+      color: var(--dim);
+      font-weight: 400;
+    }
+
+    .comment-text {
+      font-size: 14px;
+      color: #d4d4dc;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.48;
+      margin-bottom: 8px;
+    }
+
+    .mention {
+      color: #a1a1aa;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      margin-right: 4px;
+    }
+
+    .comment-foot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mini-act {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 5px;
+    }
+
+    .mini-act:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .mini-act.liked {
+      color: var(--like);
+    }
+
+    .mini-act.del:hover {
+      color: #fca5a5;
+    }
+
+    .replies-list {
+      margin-left: 16px;
+      padding-left: 12px;
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Sticky Comment Composer */
+    .composer-wrap {
+      flex-shrink: 0;
+      padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .reply-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .reply-banner.open {
+      display: flex;
+    }
+
+    .reply-banner-text {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .composer-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .composer-textarea {
+      flex: 1;
+      min-height: 40px;
+      max-height: 150px;
+      resize: none;
+      overflow-y: auto;
+      line-height: 1.4;
+      padding: 9px 12px;
+    }
+
+    .guest-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Forms & Admin */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 12px;
+    }
+
+    .price-input-group {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .currency-pills {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .curr-btn {
+      min-width: 30px;
+      padding: 0 7px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .curr-btn:hover { color: var(--text); }
+
+    .curr-btn.active {
+      background: var(--white);
+      color: #0a0a0b;
+    }
+
+    .alert {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .alert-info {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+
+    .admin-box {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .admin-box-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .img-preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .img-preview-item {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+
+    .img-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .img-remove-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.82);
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-post-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 86dvh;
+      object-fit: contain;
+      border-radius: 8px;
+      user-select: none;
+    }
+
+    .lb-close {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      right: 16px;
+      z-index: 210;
+    }
+
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(17, 17, 19, 0.85);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 210;
+    }
+
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+
+    .lb-counter {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(17, 17, 19, 0.85);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Toasts */
+    .toast-wrap {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      right: 18px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #18181b;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 13px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Mobile */
+    @media (max-width: 680px) {
+      .header-inner { padding: 10px 14px; }
+      .btn, .user-chip { min-height: 40px; }
+      .btn-sm { min-height: 34px; }
+      .container { padding: 20px 14px 72px; }
+      .intro-title { font-size: 21px; }
+      .controls-right { width: 100%; }
+      .search-input { max-width: none; }
+      .form-row { grid-template-columns: 1fr; }
+
+      .input, .select, .textarea { font-size: 16px; }
+
+      .modal-backdrop.mobile-full {
+        padding: 0;
+        align-items: stretch;
+      }
+
+      .modal-backdrop.mobile-full .modal {
+        max-width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+      }
+
+      .modal-backdrop.mobile-full .modal-header {
+        padding-top: max(12px, env(safe-area-inset-top));
+      }
+
+      .modal-backdrop.mobile-full .modal-back-btn {
+        display: inline-flex;
+      }
+
+      .modal-backdrop.mobile-full .modal-close-x {
+        display: none;
+      }
+
+      .lb-nav { display: none !important; }
+      .hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">skyxx</div>
+      <div class="header-actions" id="headerActions"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <h1 class="intro-title">Работы и посты</h1>
+        <p class="intro-sub">Цифровые проекты, интерфейсы и авторские разработки</p>
+      </div>
+      <div class="intro-meta" id="introMeta"></div>
+    </section>
+
+    <section class="controls">
+      <div class="tabs" id="filterTabs">
+        <button class="tab-btn active" data-filter="all">Все</button>
+        <button class="tab-btn" data-filter="project">Проекты</button>
+        <button class="tab-btn" data-filter="post">Посты</button>
+      </div>
+
+      <div class="controls-right">
+        <input type="text" id="searchInput" class="input search-input" placeholder="Поиск..." />
+        <select id="sortSelect" class="select sort-select">
+          <option value="newest">Новые</option>
+          <option value="popular">Популярные</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="feed" id="feed">
+      <div class="empty-state">
+        <h3>Загрузка...</h3>
+        <p>Получаем публикации с сервера</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="authModalTitle">Вход</h2>
+        <button class="icon-btn" onclick="closeModal('authModal')" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs" style="width:100%; margin-bottom:14px;">
+          <button class="tab-btn active" id="authTabLogin" style="flex:1;" onclick="switchAuthMode('login')">Вход</button>
+          <button class="tab-btn" id="authTabRegister" style="flex:1;" onclick="switchAuthMode('register')">Регистрация</button>
+        </div>
+
+        <div class="alert alert-info" id="authNotice"></div>
+        <div class="alert alert-error" id="authError"></div>
+
+        <form id="authForm" onsubmit="handleAuthSubmit(event)">
+          <div class="form-group">
+            <label class="form-label" for="authLogin">Логин</label>
+            <input type="text" id="authLogin" class="input" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="authPassword">Пароль</label>
+            <input type="password" id="authPassword" class="input" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" id="authSubmitBtn">Войти</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Detail Modal (Post + Comments) -->
+  <div class="modal-backdrop mobile-full" id="postModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <button class="btn btn-sm btn-ghost modal-back-btn" onclick="closeModal('postModal')">&#8592; Назад</button>
+        <h2 class="modal-title" id="postModalHeaderTitle">Публикация</h2>
+        <button class="icon-btn modal-close-x" onclick="closeModal('postModal')" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal-body" id="postModalBody"></div>
+      <div class="composer-wrap" id="postModalComposer"></div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop mobile-full" id="adminModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <button class="btn btn-sm btn-ghost modal-back-btn" onclick="closeModal('adminModal')">&#8592; Назад</button>
+        <h2 class="modal-title">Управление</h2>
+        <button class="icon-btn modal-close-x" onclick="closeModal('adminModal')" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="admin-box">
+          <div class="admin-box-title">Telegram для сотрудничества</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="tgUsernameInput" class="input" style="flex:1; min-width:170px;" placeholder="@dolboyeb" />
+            <button type="button" class="btn btn-primary" onclick="saveTgUsername()">Сохранить</button>
+          </div>
+        </div>
+
+        <div class="admin-box">
+          <div class="admin-box-title" id="postFormTitle">Новая публикация</div>
+          <form id="postForm" onsubmit="handlePostSubmit(event)">
+            <input type="hidden" id="editPostId" value="" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Тип</label>
+                <select id="postType" class="select">
+                  <option value="project">Проект</option>
+                  <option value="post">Пост</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Цена</label>
+                <div class="price-input-group">
+                  <input type="text" id="postPrice" class="input" placeholder="3 500" />
+                  <div class="currency-pills" id="currencyPills">
+                    <button type="button" class="curr-btn active" data-curr="₽">₽</button>
+                    <button type="button" class="curr-btn" data-curr="$">$</button>
+                    <button type="button" class="curr-btn" data-curr="€">€</button>
+                    <button type="button" class="curr-btn" data-curr="₴">₴</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Название</label>
+              <input type="text" id="postTitle" class="input" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Ссылка (необязательно)</label>
+              <input type="text" id="postLink" class="input" placeholder="https://..." />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Описание</label>
+              <textarea id="postDesc" class="textarea" rows="4" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Фотографии</label>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <label class="btn" style="cursor:pointer;">
+                  Загрузить
+                  <input type="file" accept="image/*" multiple style="display:none;" onchange="handleImageUpload(event)" />
+                </label>
+                <input type="text" id="postImageUrl" class="input" style="flex:1; min-width:160px;" placeholder="URL изображения..." />
+                <button type="button" class="btn" onclick="addImageByUrl()">Добавить</button>
+              </div>
+              <div class="img-preview-grid" id="imgPreviewGrid"></div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="submit" class="btn btn-primary" id="postSubmitBtn">Опубликовать</button>
+              <button type="button" class="btn" id="cancelEditBtn" style="display:none;" onclick="resetPostForm()">Отмена</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-box" style="margin-bottom:0;">
+          <div class="admin-box-title">Публикации</div>
+          <div id="adminPostsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="icon-btn lb-close" onclick="closeLightbox()" aria-label="Закрыть">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" onclick="stepLightbox(-1, event)">&#8249;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <button class="lb-nav lb-next" id="lbNext" onclick="stepLightbox(1, event)">&#8250;</button>
+    <div class="lb-counter" id="lbCounter"></div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    const state = {
+      user: null,
+      settings: { tgUsername: 'dolboyeb' },
+      posts: [],
+      loaded: false,
+      filter: 'all',
+      search: '',
+      sort: 'newest',
+      authMode: 'login',
+      selectedCurrency: '₽',
+      draftImages: [],
+      activePostId: null,
+      replyTarget: null, // { parentId, replyToUser, preview }
+      lightboxImages: [],
+      lightboxIndex: 0
+    };
+
+    /* ---------- API Helper ---------- */
+    async function api(path, options = {}) {
+      const res = await fetch('/api' + path, {
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `Ошибка сервера (${res.status})`);
+      }
+      return data;
+    }
+
+    async function loadBootstrap() {
+      try {
+        const data = await api('/bootstrap');
+        state.user = data.user || null;
+        state.settings = data.settings || { tgUsername: 'dolboyeb' };
+        state.posts = Array.isArray(data.posts) ? data.posts : [];
+        state.loaded = true;
+        renderAll();
+      } catch (err) {
+        state.loaded = true;
+        document.getElementById('feed').innerHTML = `
+          <div class="empty-state">
+            <h3>Не удалось подключиться к базе</h3>
+            <p>${escapeHtml(err.message)}</p>
+          </div>
+        `;
+      }
+    }
+
+    /* ---------- Helpers ---------- */
+    function isAdmin() {
+      return Boolean(state.user && state.user.isAdmin);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeUrl(url) {
+      const t = String(url || '').trim();
+      if (!t) return '';
+      if (/^https?:\/\//i.test(t)) return t;
+      if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(t)) return 'https://' + t;
+      return '';
+    }
+
+    function formatPrice(price, currency) {
+      const p = String(price || '').trim();
+      if (!p) return '';
+      if (/[₽$€₴]/.test(p)) return p;
+      return `${p} ${currency || '₽'}`;
+    }
+
+    function formatDate(ts) {
+      return new Date(ts).toLocaleDateString('ru-RU', {
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function countComments(post) {
+      const list = post.comments || [];
+      return list.reduce((sum, c) => sum + 1 + (c.replies ? c.replies.length : 0), 0);
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
+    }
+
+    /* ---------- Render Header & Intro ---------- */
+    function renderHeader() {
+      const el = document.getElementById('headerActions');
+      const tg = (state.settings.tgUsername || 'dolboyeb').replace(/^@/, '');
+      const tgBtn = `
+        <a class="btn" href="https://t.me/${encodeURIComponent(tg)}" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          <span>@${escapeHtml(tg)}</span>
+        </a>
+      `;
+
+      if (!state.user) {
+        el.innerHTML = `
+          ${tgBtn}
+          <button class="btn btn-primary" onclick="openAuthModal('login')">Войти</button>
+        `;
+      } else {
+        el.innerHTML = `
+          ${tgBtn}
+          ${isAdmin() ? `<button class="btn btn-primary" onclick="openAdminModal()">Админка</button>` : ''}
+          <div class="user-chip hide-xs">
+            <span>${escapeHtml(state.user.username)}</span>
+            ${isAdmin() ? `<span class="badge-admin">ADMIN</span>` : ''}
+          </div>
+          <button class="btn" onclick="logout()">Выйти</button>
+        `;
+      }
+    }
+
+    function renderIntro() {
+      document.getElementById('introMeta').innerHTML = `
+        <span class="count-pill">Работ: ${state.posts.length}</span>
+      `;
+    }
+
+    /* ---------- Gallery Renderer ---------- */
+    function renderGalleryHtml(post, prefix) {
+      const imgs = post.images || [];
+      if (!imgs.length) return '';
+      const multi = imgs.length > 1;
+      return `
+        <div class="gallery-wrap" onclick="event.stopPropagation()">
+          <div class="gallery-track ${multi ? 'multi' : ''}" onscroll="updateGalleryCounter(this, '${prefix}-cnt-${post.id}', ${imgs.length})">
+            ${imgs.map((src, idx) => `
+              <div class="gallery-slide" onclick="openLightbox('${post.id}', ${idx})">
+                <img src="${escapeHtml(src)}" alt="" loading="lazy" />
+              </div>
+            `).join('')}
+          </div>
+          ${multi ? `<div class="gallery-counter" id="${prefix}-cnt-${post.id}">1 / ${imgs.length}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function updateGalleryCounter(track, counterId, total) {
+      const el = document.getElementById(counterId);
+      if (!el || !track.firstElementChild) return;
+      const slideW = track.firstElementChild.offsetWidth + 8;
+      const idx = Math.min(total, Math.max(1, Math.round(track.scrollLeft / slideW) + 1));
+      el.textContent = `${idx} / ${total}`;
+    }
+
+    /* ---------- Render Feed ---------- */
+    function renderFeed() {
+      const feed = document.getElementById('feed');
+      let list = [...state.posts];
+
+      if (state.filter !== 'all') {
+        list = list.filter(p => p.type === state.filter);
+      }
+      if (state.search.trim()) {
+        const q = state.search.trim().toLowerCase();
+        list = list.filter(p =>
+          (p.title || '').toLowerCase().includes(q) ||
+          (p.description || '').toLowerCase().includes(q)
+        );
+      }
+      if (state.sort === 'popular') {
+        list.sort((a, b) => (b.likes?.length || 0) - (a.likes?.length || 0) || b.createdAt - a.createdAt);
+      } else {
+        list.sort((a, b) => b.createdAt - a.createdAt);
+      }
+
+      if (!list.length) {
+        feed.innerHTML = `
+          <div class="empty-state">
+            <h3>${state.posts.length === 0 ? 'Публикаций пока нет' : 'Ничего не найдено'}</h3>
+            <p>${state.posts.length === 0 ? 'Здесь появятся работы и посты.' : 'Попробуйте другой запрос или фильтр.'}</p>
+            ${isAdmin() && state.posts.length === 0 ? `<button class="btn btn-primary" onclick="openAdminModal()">Добавить первую работу</button>` : ''}
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = list.map(post => {
+        const likes = post.likes || [];
+        const liked = Boolean(state.user && likes.includes(state.user.username));
+        const priceText = formatPrice(post.price, post.currency);
+        const safeLink = sanitizeUrl(post.link);
+        const commentsCount = countComments(post);
+
+        return `
+          <article class="card" onclick="openPostModal('${post.id}')">
+            <div class="card-top">
+              <div class="card-meta">
+                <span class="type-tag ${post.type === 'project' ? 'project' : ''}">${post.type === 'project' ? 'Проект' : 'Пост'}</span>
+                <span>${formatDate(post.createdAt)}</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;" onclick="event.stopPropagation()">
+                ${priceText ? `<span class="price-tag">${escapeHtml(priceText)}</span>` : ''}
+                ${isAdmin() ? `
+                  <button class="btn btn-sm" onclick="editPost('${post.id}')">Изм.</button>
+                  <button class="btn btn-sm btn-danger" onclick="deletePost('${post.id}')">Удал.</button>
+                ` : ''}
+              </div>
+            </div>
+
+            <h2 class="card-title">${escapeHtml(post.title)}</h2>
+            <div class="card-desc clamped">${escapeHtml(post.description)}</div>
+
+            ${renderGalleryHtml(post, 'feed')}
+
+            <div class="card-footer" onclick="event.stopPropagation()">
+              <div class="card-actions">
+                <button class="act-btn ${liked ? 'liked' : ''}" onclick="togglePostLike('${post.id}')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  <span>${likes.length}</span>
+                </button>
+                <button class="act-btn" onclick="openPostModal('${post.id}', true)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span>${commentsCount}</span>
+                </button>
+              </div>
+              ${safeLink ? `
+                <a class="btn btn-sm" href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">Открыть ссылку &#8599;</a>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ---------- Post Detail Modal (Post + Comments) ---------- */
+    function openPostModal(postId, focusInput = false) {
+      state.activePostId = postId;
+      state.replyTarget = null;
+      renderPostModal();
+      openModal('postModal');
+      if (focusInput && state.user) {
+        setTimeout(() => {
+          const ta = document.getElementById('commentTextarea');
+          if (ta) ta.focus();
+        }, 60);
+      }
+    }
+
+    function renderPostModal() {
+      const post = state.posts.find(p => p.id === state.activePostId);
+      if (!post) return;
+
+      document.getElementById('postModalHeaderTitle').textContent = post.type === 'project' ? 'Проект' : 'Пост';
+
+      const likes = post.likes || [];
+      const liked = Boolean(state.user && likes.includes(state.user.username));
+      const priceText = formatPrice(post.price, post.currency);
+      const safeLink = sanitizeUrl(post.link);
+      const totalComments = countComments(post);
+
+      const commentsHtml = (post.comments && post.comments.length)
+        ? `<div class="comments-list">
+            ${post.comments.map(c => renderCommentTree(post.id, c)).join('')}
+          </div>`
+        : `<p style="font-size:13.5px; color:var(--dim);">Комментариев пока нет.</p>`;
+
+      document.getElementById('postModalBody').innerHTML = `
+        <div class="post-detail-box">
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="type-tag ${post.type === 'project' ? 'project' : ''}">${post.type === 'project' ? 'Проект' : 'Пост'}</span>
+              <span>${formatDate(post.createdAt)}</span>
+            </div>
+            ${priceText ? `<span class="price-tag">${escapeHtml(priceText)}</span>` : ''}
+          </div>
+
+          <h2 class="card-title" style="font-size:20px;">${escapeHtml(post.title)}</h2>
+          <div class="card-desc">${escapeHtml(post.description)}</div>
+
+          ${renderGalleryHtml(post, 'modal')}
+
+          <div class="card-footer">
+            <div class="card-actions">
+              <button class="act-btn ${liked ? 'liked' : ''}" onclick="togglePostLike('${post.id}')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span>${likes.length}</span>
+              </button>
+            </div>
+            ${safeLink ? `
+              <a class="btn btn-sm" href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">Открыть ссылку &#8599;</a>
+            ` : ''}
+          </div>
+        </div>
+
+        <div class="comments-heading">Комментарии (${totalComments})</div>
+        ${commentsHtml}
+      `;
+
+      renderComposer();
+    }
+
+    function renderCommentTree(postId, comment) {
+      const cLikes = comment.likes || [];
+      const cLiked = Boolean(state.user && cLikes.includes(state.user.username));
+      const canDel = isAdmin() || (state.user && state.user.username === comment.author);
+      const replies = comment.replies || [];
+
+      const repliesHtml = replies.length
+        ? `<div class="replies-list">
+            ${replies.map(r => {
+              const rLikes = r.likes || [];
+              const rLiked = Boolean(state.user && rLikes.includes(state.user.username));
+              const rCanDel = isAdmin() || (state.user && state.user.username === r.author);
+              return `
+                <div class="comment-card">
+                  <div class="comment-head">
+                    <div class="comment-author">
+                      <span>${escapeHtml(r.author)}</span>
+                      ${r.isAdmin ? `<span class="badge-admin">ADMIN</span>` : ''}
+                      <span class="comment-time">${formatDate(r.createdAt)}</span>
+                    </div>
+                  </div>
+                  <div class="comment-text">${r.replyToUser ? `<span class="mention">@${escapeHtml(r.replyToUser)}</span>` : ''}${escapeHtml(r.text)}</div>
+                  <div class="comment-foot">
+                    <button class="mini-act ${rLiked ? 'liked' : ''}" onclick="toggleCommentLike('${r.id}')">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="${rLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                      <span>${rLikes.length}</span>
+                    </button>
+                    <button class="mini-act" onclick="startReply('${comment.id}', '${escapeHtml(r.author).replace(/'/g, "\\'")}', '${escapeHtml(r.text.slice(0, 60)).replace(/'/g, "\\'").replace(/\n/g, ' ')}')">Ответить</button>
+                    ${rCanDel ? `<button class="mini-act del" onclick="deleteComment('${r.id}')">Удалить</button>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>`
+        : '';
+
+      return `
+        <div class="comment-block">
+          <div class="comment-card">
+            <div class="comment-head">
+              <div class="comment-author">
+                <span>${escapeHtml(comment.author)}</span>
+                ${comment.isAdmin ? `<span class="badge-admin">ADMIN</span>` : ''}
+                <span class="comment-time">${formatDate(comment.createdAt)}</span>
+              </div>
+            </div>
+            <div class="comment-text">${escapeHtml(comment.text)}</div>
+            <div class="comment-foot">
+              <button class="mini-act ${cLiked ? 'liked' : ''}" onclick="toggleCommentLike('${comment.id}')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="${cLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span>${cLikes.length}</span>
+              </button>
+              <button class="mini-act" onclick="startReply('${comment.id}', '${escapeHtml(comment.author).replace(/'/g, "\\'")}', '${escapeHtml(comment.text.slice(0, 60)).replace(/'/g, "\\'").replace(/\n/g, ' ')}')">Ответить</button>
+              ${canDel ? `<button class="mini-act del" onclick="deleteComment('${comment.id}')">Удалить</button>` : ''}
+            </div>
+          </div>
+          ${repliesHtml}
+        </div>
+      `;
+    }
+
+    function renderComposer() {
+      const wrap = document.getElementById('postModalComposer');
+      if (!state.user) {
+        wrap.innerHTML = `
+          <div class="guest-bar">
+            <span>Войдите, чтобы писать комментарии</span>
+            <button class="btn btn-sm btn-primary" onclick="openAuthModal('login', 'Войдите или зарегистрируйтесь, чтобы комментировать.')">Войти</button>
+          </div>
+        `;
+        return;
+      }
+
+      const existingVal = document.getElementById('commentTextarea')?.value || '';
+      const rt = state.replyTarget;
+
+      wrap.innerHTML = `
+        <div class="reply-banner ${rt ? 'open' : ''}">
+          <div class="reply-banner-text">
+            ${rt ? `Ответ для <strong>@${escapeHtml(rt.replyToUser)}</strong>: ${escapeHtml(rt.preview)}` : ''}
+          </div>
+          <button type="button" class="mini-act" onclick="cancelReply()">&times;</button>
+        </div>
+        <div class="composer-row">
+          <textarea
+            id="commentTextarea"
+            class="textarea composer-textarea"
+            rows="1"
+            placeholder="${rt ? 'Написать ответ...' : 'Написать комментарий...'}"
+            oninput="autoResizeTextarea(this)"
+            onkeydown="handleCommentKeydown(event)"
+          ></textarea>
+          <button type="button" class="btn btn-primary" id="sendCommentBtn" onclick="submitComment()">Отправить</button>
+        </div>
+      `;
+
+      const ta = document.getElementById('commentTextarea');
+      if (ta && existingVal) {
+        ta.value = existingVal;
+        autoResizeTextarea(ta);
+      }
+    }
+
+    function autoResizeTextarea(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 150) + 'px';
+    }
+
+    function handleCommentKeydown(e) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        submitComment();
+      }
+    }
+
+    function startReply(parentId, replyToUser, preview) {
+      if (!state.user) {
+        openAuthModal('login', 'Войдите, чтобы отвечать на комментарии.');
+        return;
+      }
+      state.replyTarget = { parentId, replyToUser, preview };
+      renderComposer();
+      const ta = document.getElementById('commentTextarea');
+      if (ta) ta.focus();
+    }
+
+    function cancelReply() {
+      state.replyTarget = null;
+      renderComposer();
+    }
+
+    async function submitComment() {
+      if (!state.user || !state.activePostId) return;
+      const ta = document.getElementById('commentTextarea');
+      const btn = document.getElementById('sendCommentBtn');
+      const text = (ta?.value || '').replace(/\r\n/g, '\n').trim();
+      if (!text) return;
+
+      btn.disabled = true;
+      try {
+        const payload = { text };
+        if (state.replyTarget) {
+          payload.parentId = state.replyTarget.parentId;
+          payload.replyToUser = state.replyTarget.replyToUser;
+        }
+        await api(`/posts/${encodeURIComponent(state.activePostId)}/comments`, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        if (ta) ta.value = '';
+        state.replyTarget = null;
+        await loadBootstrap();
+        renderPostModal();
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        const b = document.getElementById('sendCommentBtn');
+        if (b) b.disabled = false;
+      }
+    }
+
+    async function deleteComment(commentId) {
+      try {
+        await api(`/comments/${encodeURIComponent(commentId)}`, { method: 'DELETE' });
+        await loadBootstrap();
+        if (state.activePostId) renderPostModal();
+        showToast('Удалено');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function togglePostLike(postId) {
+      if (!state.user) {
+        openAuthModal('login', 'Войдите, чтобы ставить лайки.');
+        return;
+      }
+      try {
+        const res = await api(`/posts/${encodeURIComponent(postId)}/like`, { method: 'POST' });
+        const post = state.posts.find(p => p.id === postId);
+        if (post) post.likes = res.likes;
+        renderFeed();
+        if (state.activePostId === postId) renderPostModal();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function toggleCommentLike(commentId) {
+      if (!state.user) {
+        openAuthModal('login', 'Войдите, чтобы ставить лайки.');
+        return;
+      }
+      try {
+        const res = await api(`/comments/${encodeURIComponent(commentId)}/like`, { method: 'POST' });
+        for (const p of state.posts) {
+          for (const c of (p.comments || [])) {
+            if (c.id === commentId) c.likes = res.likes;
+            for (const r of (c.replies || [])) {
+              if (r.id === commentId) r.likes = res.likes;
+            }
+          }
+        }
+        if (state.activePostId) renderPostModal();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    /* ---------- Auth ---------- */
+    function openAuthModal(mode = 'login', notice = '') {
+      switchAuthMode(mode);
+      const n = document.getElementById('authNotice');
+      n.textContent = notice;
+      n.style.display = notice ? 'block' : 'none';
+      document.getElementById('authError').style.display = 'none';
+      document.getElementById('authForm').reset();
+      openModal('authModal');
+      setTimeout(() => document.getElementById('authLogin').focus(), 50);
+    }
+
+    function switchAuthMode(mode) {
+      state.authMode = mode;
+      document.getElementById('authTabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('authTabRegister').classList.toggle('active', mode === 'register');
+      document.getElementById('authModalTitle').textContent = mode === 'login' ? 'Вход' : 'Регистрация';
+      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Войти' : 'Создать аккаунт';
+      document.getElementById('authError').style.display = 'none';
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const login = document.getElementById('authLogin').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const errBox = document.getElementById('authError');
+      const btn = document.getElementById('authSubmitBtn');
+      errBox.style.display = 'none';
+      btn.disabled = true;
+
+      try {
+        const endpoint = state.authMode === 'login' ? '/auth/login' : '/auth/register';
+        const res = await api(endpoint, {
+          method: 'POST',
+          body: JSON.stringify({ login, password })
+        });
+        state.user = res.user;
+        closeModal('authModal');
+        renderAll();
+        if (state.activePostId) renderPostModal();
+        showToast(res.user.isAdmin ? 'Вход выполнен (Admin)' : `Привет, ${res.user.username}`);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function logout() {
+      try {
+        await api('/auth/logout', { method: 'POST' });
+        state.user = null;
+        renderAll();
+        if (state.activePostId) renderPostModal();
+        showToast('Вы вышли');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    /* ---------- Admin ---------- */
+    function openAdminModal() {
+      if (!isAdmin()) return;
+      document.getElementById('tgUsernameInput').value = '@' + (state.settings.tgUsername || 'dolboyeb').replace(/^@/, '');
+      resetPostForm();
+      renderAdminPostsList();
+      openModal('adminModal');
+    }
+
+    function setCurrency(curr) {
+      state.selectedCurrency = curr;
+      document.querySelectorAll('#currencyPills .curr-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.curr === curr);
+      });
+    }
+
+    document.getElementById('currencyPills').addEventListener('click', e => {
+      const btn = e.target.closest('.curr-btn');
+      if (btn) setCurrency(btn.dataset.curr);
+    });
+
+    async function saveTgUsername() {
+      const raw = document.getElementById('tgUsernameInput').value.trim();
+      try {
+        const res = await api('/settings', {
+          method: 'PUT',
+          body: JSON.stringify({ tgUsername: raw })
+        });
+        state.settings.tgUsername = res.tgUsername;
+        renderHeader();
+        showToast(`Telegram обновлён: @${res.tgUsername}`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function resetPostForm() {
+      document.getElementById('postForm').reset();
+      document.getElementById('editPostId').value = '';
+      document.getElementById('postFormTitle').textContent = 'Новая публикация';
+      document.getElementById('postSubmitBtn').textContent = 'Опубликовать';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+      setCurrency('₽');
+      state.draftImages = [];
+      renderDraftImages();
+    }
+
+    function handleImageUpload(e) {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          compressImage(ev.target.result, 960, 0.72, dataUrl => {
+            state.draftImages.push(dataUrl);
+            renderDraftImages();
+          });
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    }
+
+    function compressImage(dataUrl, maxWidth, quality, cb) {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        cb(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => cb(dataUrl);
+      img.src = dataUrl;
+    }
+
+    function addImageByUrl() {
+      const input = document.getElementById('postImageUrl');
+      const url = sanitizeUrl(input.value);
+      if (!url) {
+        showToast('Некорректный URL');
+        return;
+      }
+      state.draftImages.push(url);
+      input.value = '';
+      renderDraftImages();
+    }
+
+    function removeDraftImage(idx) {
+      state.draftImages.splice(idx, 1);
+      renderDraftImages();
+    }
+
+    function renderDraftImages() {
+      document.getElementById('imgPreviewGrid').innerHTML = state.draftImages.map((src, idx) => `
+        <div class="img-preview-item">
+          <img src="${escapeHtml(src)}" alt="" />
+          <button type="button" class="img-remove-btn" onclick="removeDraftImage(${idx})">&times;</button>
+        </div>
+      `).join('');
+    }
+
+    async function handlePostSubmit(e) {
+      e.preventDefault();
+      if (!isAdmin()) return;
+
+      const editId = document.getElementById('editPostId').value;
+      const payload = {
+        type: document.getElementById('postType').value,
+        title: document.getElementById('postTitle').value.trim(),
+        price: document.getElementById('postPrice').value.trim(),
+        currency: state.selectedCurrency,
+        link: document.getElementById('postLink').value.trim(),
+        description: document.getElementById('postDesc').value.trim(),
+        images: state.draftImages
+      };
+
+      const btn = document.getElementById('postSubmitBtn');
+      btn.disabled = true;
+      try {
+        if (editId) {
+          await api(`/posts/${encodeURIComponent(editId)}`, {
+            method: 'PUT',
+            body: JSON.stringify(payload)
+          });
+          showToast('Обновлено');
+        } else {
+          await api('/posts', {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          });
+          showToast('Опубликовано');
+        }
+        resetPostForm();
+        await loadBootstrap();
+        renderAdminPostsList();
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function editPost(postId) {
+      if (!isAdmin()) return;
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+
+      openAdminModal();
+      document.getElementById('editPostId').value = post.id;
+      document.getElementById('postType').value = post.type || 'project';
+      document.getElementById('postTitle').value = post.title || '';
+      document.getElementById('postPrice').value = post.price || '';
+      document.getElementById('postLink').value = post.link || '';
+      document.getElementById('postDesc').value = post.description || '';
+      setCurrency(post.currency || '₽');
+      document.getElementById('postFormTitle').textContent = 'Редактирование';
+      document.getElementById('postSubmitBtn').textContent = 'Сохранить';
+      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+      state.draftImages = [...(post.images || [])];
+      renderDraftImages();
+    }
+
+    async function deletePost(postId) {
+      if (!isAdmin()) return;
+      if (!confirm('Удалить эту публикацию?')) return;
+      try {
+        await api(`/posts/${encodeURIComponent(postId)}`, { method: 'DELETE' });
+        if (state.activePostId === postId) closeModal('postModal');
+        await loadBootstrap();
+        renderAdminPostsList();
+        showToast('Публикация удалена');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function renderAdminPostsList() {
+      const el = document.getElementById('adminPostsList');
+      if (!state.posts.length) {
+        el.innerHTML = `<p style="font-size:13px; color:var(--dim);">Публикаций нет.</p>`;
+        return;
+      }
+      el.innerHTML = state.posts.map(p => `
+        <div class="admin-post-row">
+          <div style="min-width:0;">
+            <div style="font-size:13.5px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(p.title)}</div>
+            <div style="font-size:11.5px; color:var(--dim);">${p.type === 'project' ? 'Проект' : 'Пост'} &middot; Лайков: ${(p.likes || []).length} &middot; Комм.: ${countComments(p)}</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-sm" onclick="editPost('${p.id}')">Изм.</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deletePost('${p.id}')">Удал.</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ---------- Lightbox with Swipe ---------- */
+    function openLightbox(postId, idx) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post || !post.images?.length) return;
+      state.lightboxImages = post.images;
+      state.lightboxIndex = idx;
+      updateLightbox();
+      document.getElementById('lightbox').classList.add('open');
+      syncScrollLock();
+    }
+
+    function updateLightbox() {
+      const imgs = state.lightboxImages;
+      document.getElementById('lightboxImg').src = imgs[state.lightboxIndex];
+      const multi = imgs.length > 1;
+      document.getElementById('lbPrev').style.display = multi ? 'flex' : 'none';
+      document.getElementById('lbNext').style.display = multi ? 'flex' : 'none';
+      document.getElementById('lbCounter').textContent = multi ? `${state.lightboxIndex + 1} / ${imgs.length}` : '';
+      document.getElementById('lbCounter').style.display = multi ? 'block' : 'none';
+    }
+
+    function stepLightbox(dir, e) {
+      if (e) e.stopPropagation();
+      const len = state.lightboxImages.length;
+      if (len < 2) return;
+      state.lightboxIndex = (state.lightboxIndex + dir + len) % len;
+      updateLightbox();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      syncScrollLock();
+    }
+
+    let lbTouchStartX = 0;
+    const lbEl = document.getElementById('lightbox');
+    lbEl.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) lbTouchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    lbEl.addEventListener('touchend', e => {
+      if (!lbTouchStartX) return;
+      const dx = e.changedTouches[0].clientX - lbTouchStartX;
+      lbTouchStartX = 0;
+      if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    /* ---------- Strict Backdrop Protection (No close on text selection / RMB) ---------- */
+    let mouseDownBackdrop = null;
+
+    document.querySelectorAll('.modal-backdrop, .lightbox').forEach(backdrop => {
+      backdrop.addEventListener('mousedown', e => {
+        if (e.button === 0 && e.target === backdrop) {
+          mouseDownBackdrop = backdrop;
+        } else {
+          mouseDownBackdrop = null;
+        }
+      });
+
+      backdrop.addEventListener('click', e => {
+        if (e.button === 0 && e.target === backdrop && mouseDownBackdrop === backdrop) {
+          if (backdrop.id === 'lightbox') closeLightbox();
+          else closeModal(backdrop.id);
+        }
+        mouseDownBackdrop = null;
+      });
+    });
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      syncScrollLock();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if (id === 'postModal') {
+        state.activePostId = null;
+        state.replyTarget = null;
+      }
+      syncScrollLock();
+    }
+
+    function syncScrollLock() {
+      const anyOpen = document.querySelector('.modal-backdrop.open, .lightbox.open');
+      document.body.classList.toggle('no-scroll', Boolean(anyOpen));
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('lightbox').classList.contains('open')) {
+          closeLightbox();
+        } else if (document.getElementById('authModal').classList.contains('open')) {
+          closeModal('authModal');
+        } else if (document.getElementById('adminModal').classList.contains('open')) {
+          closeModal('adminModal');
+        } else if (document.getElementById('postModal').classList.contains('open')) {
+          closeModal('postModal');
+        }
+      }
+      if (document.getElementById('lightbox').classList.contains('open')) {
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+      }
+    });
+
+    /* ---------- Filter & Search ---------- */
+    document.getElementById('filterTabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      state.filter = btn.dataset.filter;
+      document.querySelectorAll('#filterTabs .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderFeed();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.search = e.target.value;
+      renderFeed();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', e => {
+      state.sort = e.target.value;
+      renderFeed();
+    });
+
+    function renderAll() {
+      renderHeader();
+      renderIntro();
+      renderFeed();
+    }
+
+    loadBootstrap();
+  </script>
+</body>
+</html>
